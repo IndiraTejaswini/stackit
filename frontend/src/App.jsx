@@ -1,14 +1,16 @@
-import React from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Home from './pages/Home';
+import AskQuestions from './pages/AskQuestions';
+import QuestionDetails from './pages/QuestionDetails'; // 👈 Import new page
 
-const App = () => {
+export default function App() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen">
-      hellooo indira jii namasthe jiii
-      <h2 className="text-2xl font-bold text-center mt-4">
-        The issue is that Tailwind CSS v4 handles configuration and styling differently than previous versions. Using the * selector in CSS is generally discouraged in Tailwind, and your current setup isn't properly registering the "Outfit" font within Tailwind's theme system.
-      </h2>
-    </div>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/ask" element={<AskQuestions />} />
+        <Route path="/question/:id" element={<QuestionDetails />} /> {/* 👈 Add route mapping */}
+      </Routes>
+    </BrowserRouter>
+  );
 }
-
-export default App
